@@ -4,7 +4,7 @@
 export const SITE_URL = 'https://gmail-sendas-2027.pages.dev/';
 
 /** Link for agencies/MSPs who want to check many domains at once. */
-export const BULK_CHECK_URL = '#bulk';
+export const BULK_CHECK_URL = 'https://apify.com/myagizm/gmail-send-as-2027-checker';
 
 /** Google's announcement this tool is based on. */
 export const GOOGLE_CHANGE_URL = 'https://support.google.com/mail/answer/17101213';
