@@ -1,0 +1,18 @@
+{
+  "name": "gmail-sendas-2027-checker",
+  "version": "1.0.0",
+  "description": "Static browser tool: check whether an email address/domain is affected by Gmail ending third-party Send-as, Gmailify and POP in January 2027, and get a migration plan.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "live-check": "node scripts/live-check.mjs",
+    "serve": "python3 -m http.server 8787 --directory public",
+    "e2e": "node scripts/e2e.mjs",
+    "og": "node scripts/render-og.mjs"
+  }
+}
