@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gmail-sendas-2027.pages.dev/sitemap.xml

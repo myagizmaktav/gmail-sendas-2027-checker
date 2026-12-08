@@ -66,8 +66,12 @@ export function relayDnsPlan(relay, audit, includeLookups) {
     });
     if (merged.changed) rows.push(spfRow(domain, merged, existing));
   }
-  rows.push({ type: 'DKIM', name: `(selector)._domainkey.${domain}`, value: 'Copy from the provider', action: 'add', note: relay.dkim });
-  if (!audit.dmarc || audit.dmarc.status === 'missing') rows.push(dmarcRecord(domain));
+  // Providers that create their own DNS records (Cloudflare on a Cloudflare
+  // zone) need no manual DKIM/DMARC rows.
+  if (!relay.requiresCloudflareDns) {
+    rows.push({ type: 'DKIM', name: `(selector)._domainkey.${domain}`, value: 'Copy from the provider', action: 'add', note: relay.dkim });
+    if (!audit.dmarc || audit.dmarc.status === 'missing') rows.push(dmarcRecord(domain));
+  }
   return { merged, rows };
 }
 
@@ -236,7 +240,7 @@ function optionGmailApp(audit, scenario) {
     letter: 'd',
     title: 'Use the Gmail mobile app with the account added via IMAP/SMTP',
     summary: needsMailbox
-      ? 'Only possible once the address has a real mailbox (option c). A forwarder has no IMAP mailbox to add.'
+      ? 'Only possible once the address has a real mailbox (see "Move the address to a full mailbox provider"). A forwarder has no IMAP mailbox to add.'
       : 'Google says third-party accounts added to the Gmail mobile app keep working. Add this mailbox as a separate account in the app with its own IMAP and SMTP settings.',
     whatChanges: [
       'The address appears as its own account inside the Gmail app on Android/iOS.',
@@ -245,7 +249,7 @@ function optionGmailApp(audit, scenario) {
     cost: 'free',
     costLabel: COST_LABELS.free,
     steps: needsMailbox
-      ? ['First move to a mailbox provider (option c).', 'Then in the Gmail app: Add another account > Other, and enter the IMAP/SMTP settings from your provider.']
+      ? ['First move the address to a mailbox provider (see the mailbox-provider option).', 'Then in the Gmail app: Add another account > Other, and enter the IMAP/SMTP settings from your provider.']
       : ['In the Gmail app: Add another account > Other.', 'Enter your mail host\'s IMAP and SMTP server names and your password (or an app password).', 'Remove the POP / "Send mail as" entries from Gmail web settings when you are done.'],
     dns: [],
     disabled: needsMailbox,
@@ -272,7 +276,7 @@ function optionExistingClient(audit) {
     costLabel: COST_LABELS.free,
     steps: [
       `Find the IMAP and SMTP server names in ${host}'s help pages or control panel.`,
-      'Add the account to Thunderbird, Apple Mail, Outlook or eM Client (or the Gmail mobile app, option d).',
+      'Add the account to Thunderbird, Apple Mail, Outlook or eM Client, or to the Gmail mobile app (next option).',
       'Remove the POP / "Check mail from other accounts" and "Send mail as" entries in Gmail settings.',
       'Messages already imported into Gmail stay there.',
     ],

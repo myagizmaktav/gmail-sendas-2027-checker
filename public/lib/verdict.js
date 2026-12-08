@@ -126,7 +126,7 @@ export function baseVerdict(a) {
   }
 
   if (input.kind === 'consumer' || primary.consumer) {
-    reasons.push(`This is a consumer ${primary.name} mailbox, exactly the kind of "third-party" account named in Google's announcement.`);
+    reasons.push(`This is a consumer ${primary.name} mailbox: a "third-party" (non-Google) account in the sense of Google's announcement.`);
     reasons.push('Affected only if you use it inside Gmail: "Send mail as" this address, fetch it with POP ("Check mail from other accounts") or Gmailify.');
     return { level: LEVELS.POSSIBLY, label: LEVEL_LABELS.possibly, reasons };
   }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1a2e"/>
+      <stop offset="1" stop-color="#16294a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif">
+    <g transform="translate(80 78)">
+      <rect width="56" height="56" rx="12" fill="#79a8ff"/>
+      <path d="M12 20 28 32l16-12M13 17h30a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3Z" fill="none" stroke="#0f1a2e" stroke-width="3.5" stroke-linejoin="round"/>
+      <text x="76" y="38" font-size="28" font-weight="700" fill="#e6ebf1">Gmail Send-As 2027 Checker</text>
+    </g>
+    <rect x="80" y="178" width="300" height="44" rx="22" fill="#351416" stroke="#f85149" stroke-width="2"/>
+    <text x="230" y="207" font-size="22" font-weight="800" fill="#ffb3ae" text-anchor="middle" letter-spacing="1">JANUARY 2027</text>
+    <text x="80" y="300" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="-1">Is your email address</text>
+    <text x="80" y="376" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="-1">affected?</text>
+    <text x="80" y="440" font-size="28" fill="#b9cff5">Gmail ends third-party &#8220;Send mail as&#8221;, Gmailify and POP fetching.</text>
+    <text x="80" y="480" font-size="28" fill="#b9cff5">Check your domain and get a migration plan. Free, in your browser.</text>
+    <g transform="translate(80 528)">
+      <rect width="170" height="40" rx="8" fill="#0f2a1a" stroke="#3fb950" stroke-width="2"/>
+      <text x="85" y="27" font-size="18" font-weight="700" fill="#8ee6a8" text-anchor="middle">NOT AFFECTED</text>
+      <rect x="186" width="250" height="40" rx="8" fill="#351416" stroke="#f85149" stroke-width="2"/>
+      <text x="311" y="27" font-size="18" font-weight="700" fill="#ffb3ae" text-anchor="middle">VERY LIKELY AFFECTED</text>
+      <rect x="452" width="230" height="40" rx="8" fill="#2f230b" stroke="#d29922" stroke-width="2"/>
+      <text x="567" y="27" font-size="18" font-weight="700" fill="#f3c969" text-anchor="middle">POSSIBLY AFFECTED</text>
+    </g>
+    <text x="1120" y="555" font-size="22" fill="#a7b1bd" text-anchor="end">Not affiliated with Google</text>
+  </g>
+</svg>

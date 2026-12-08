@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gmail Send-As 2027 Checker: is your address affected?</title>
+  <meta name="description" content="Gmail ends third-party Send-as, Gmailify and POP in January 2027. Free check for your domain (Cloudflare Email Routing, ImprovMX, POP) plus a migration plan.">
+  <link rel="canonical" href="https://gmail-sendas-2027.pages.dev/">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gmail Send-As 2027 Checker">
+  <meta property="og:title" content="Is your address affected by Gmail ending Send-as in January 2027?">
+  <meta property="og:description" content="Free in-browser check for custom domains using Gmail &quot;Send mail as&quot;, Gmailify or POP. Detects Cloudflare Email Routing, ImprovMX, Workspace and more, then builds a migration plan.">
+  <meta property="og:url" content="https://gmail-sendas-2027.pages.dev/">
+  <meta property="og:image" content="https://gmail-sendas-2027.pages.dev/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gmail Send-As 2027 Checker: check your domain before January 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gmail Send-As 2027 Checker">
+  <meta name="twitter:description" content="Gmail ends third-party &quot;Send as&quot;, Gmailify and POP in January 2027. Check your address and get a migration plan.">
+  <meta name="twitter:image" content="https://gmail-sendas-2027.pages.dev/assets/og.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="modulepreload" href="/app.js">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gmail Send-As 2027 Checker",
+    "url": "https://gmail-sendas-2027.pages.dev/",
+    "description": "Checks whether an email address or domain is affected by Gmail ending \"Send as\" for third-party addresses, Gmailify and POP fetching in January 2027, using public DNS records (MX, SPF, DKIM, DMARC), and builds a personalised migration plan.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Detects the receiving provider from MX records (Cloudflare Email Routing, ImprovMX, Forward Email, Google Workspace, Microsoft 365, Fastmail, Proton and more)",
+      "Parses SPF and counts DNS lookups against the 10-lookup limit",
+      "Checks DMARC and probes common DKIM selectors",
+      "Gives a verdict and a migration plan with merged SPF record suggestions",
+      "Runs entirely in the browser; nothing is stored"
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="faq-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What exactly is Gmail ending in January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Google's help page says that starting January 2027 Gmail ends three features for third-party (non-Google) email accounts: \"Send as\" (sending from a third-party address inside Gmail), Gmailify, and POP fetching (\"Check mail from other accounts\") on the web. Announcements began in Q3 2026 and new third-party \"Send as\" setups are already being restricted while existing ones keep working during the transition."}},
+      {"@type": "Question", "name": "Is \"Send mail as\" going away completely?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google says sending from other Gmail addresses (Gmail-to-Gmail aliases) and Google Workspace \"Send as\" are not affected. Only third-party addresses, meaning addresses hosted outside Google, lose \"Send as\"."}},
+      {"@type": "Question", "name": "Does my custom domain count as a third-party address?", "acceptedAnswer": {"@type": "Answer", "text": "If your domain is not on Google Workspace, its addresses are not Gmail or Workspace addresses, so the general reading is that they count as third-party addresses and are very likely affected. Google's help page is the authoritative source; this checker tells you whether your domain is on Workspace."}},
+      {"@type": "Question", "name": "I use Cloudflare Email Routing (or ImprovMX, Forward Email, Namecheap or Porkbun forwarding) with Gmail. Am I affected?", "acceptedAnswer": {"@type": "Answer", "text": "Very likely, if you reply as your custom address from Gmail. Forwarding services only deliver mail; to send as the address you added it under Gmail's \"Send mail as\" with an SMTP server, and that is the feature ending. Receiving through the forwarder can stay as it is; you need a new way to send, such as a mail client with an SMTP relay."}},
+      {"@type": "Question", "name": "Will email forwarding into Gmail keep working?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Forwarding is done by your provider and arrives in Gmail like any other mail. Google's announcement does not end it. What ends is sending as the third-party address from Gmail and Gmail fetching the mailbox with POP."}},
+      {"@type": "Question", "name": "What happens to Gmailify?", "acceptedAnswer": {"@type": "Answer", "text": "Gmailify, which linked accounts such as Yahoo or Outlook.com to Gmail to get Gmail features like spam protection, ends in January 2027 according to Google's help page. You can keep using those accounts in their own apps, in a desktop mail client, or in the Gmail mobile app."}},
+      {"@type": "Question", "name": "What happens to \"Check mail from other accounts\" (POP)?", "acceptedAnswer": {"@type": "Answer", "text": "Gmail on the web will stop fetching mail from other accounts with POP. Messages that were already imported stay in your Gmail. To keep reading that mailbox, use the provider's webmail or app, a desktop client with IMAP, the Gmail mobile app, or set up forwarding at the provider."}},
+      {"@type": "Question", "name": "Will I lose emails that are already in Gmail?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google says messages already imported from a third-party account remain in your mailbox."}},
+      {"@type": "Question", "name": "Can I still use the Gmail mobile app with my other address?", "acceptedAnswer": {"@type": "Answer", "text": "Google recommends the Gmail mobile app as one of the alternatives: you can add a third-party account to it with IMAP/SMTP as a separate account. This needs a real mailbox; a pure forwarder has no IMAP mailbox to add."}},
+      {"@type": "Question", "name": "Can I keep sending through smtp.gmail.com from Thunderbird or Outlook?", "acceptedAnswer": {"@type": "Answer", "text": "Not reliably for a custom address. Gmail's SMTP server uses the addresses registered under \"Send mail as\" in your Gmail account and otherwise sends with your Gmail address. Use an SMTP relay or your mail provider's own SMTP server for your custom address instead. IMAP/SMTP access to your Gmail account itself stays supported."}},
+      {"@type": "Question", "name": "What is the cheapest way to keep sending from my own domain?", "acceptedAnswer": {"@type": "Answer", "text": "Usually: keep your free forwarder for receiving, keep Gmail as your inbox, and send from a desktop or mobile mail client through an SMTP relay that has a free tier (for example SMTP2GO or Brevo; check their current limits). If your domain is on Cloudflare, Cloudflare Email Service can also relay mail; sending to arbitrary recipients needs the Workers Paid plan."}},
+      {"@type": "Question", "name": "Do Google Workspace users need to do anything?", "acceptedAnswer": {"@type": "Answer", "text": "No for Workspace addresses and aliases: Google says Workspace \"Send as\" is not affected. If a Workspace user has added an external, non-Google address under \"Send mail as\", review that setup."}},
+      {"@type": "Question", "name": "Why does the checker say \"possibly affected\"?", "acceptedAnswer": {"@type": "Answer", "text": "Your address has a real mailbox at another provider. DNS cannot show whether you use it inside Gmail. You are affected only if you send as it from Gmail, fetch it into Gmail with POP, or use Gmailify. Answer the three self-check questions to refine the verdict."}},
+      {"@type": "Question", "name": "What is the SPF 10-lookup limit and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "SPF (RFC 7208) allows at most 10 DNS-querying terms (include, a, mx, ptr, exists, redirect) including nested includes. Above that, receivers return a permanent error and SPF fails. When you add a new relay's include, check the total; this tool counts it for you."}},
+      {"@type": "Question", "name": "Is this checker private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs entirely in your browser and only queries public DNS records through public DNS-over-HTTPS resolvers (Cloudflare and Google Public DNS). There is no backend, no analytics, no cookies and nothing is stored."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Gmail Send-As 2027 Checker home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7"/><path d="M7 11.5 16 18l9-6.5M7.5 10h17A1.5 1.5 0 0 1 26 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 20.5v-9A1.5 1.5 0 0 1 7.5 10Z"/></svg>
+        <span>Send-As 2027 Checker</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav">
+          <li><a href="#check">Check</a></li>
+          <li><a href="#what-changes">What changes</a></li>
+          <li><a href="#guides">Guides</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="check" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">Gmail change in January 2027</p>
+        <h1 id="page-title">Gmail Send-As 2027 Checker</h1>
+        <p class="lede">Gmail ends <strong>&ldquo;Send mail as&rdquo; for third-party addresses</strong>, <strong>Gmailify</strong> and <strong>POP fetching</strong> in January 2027. Enter your address or domain to see whether your setup is affected and what to do instead.</p>
+
+        <form id="check-form" class="check-form" novalidate>
+          <label for="q" class="form-label">Email address or domain</label>
+          <div class="form-row">
+            <input id="q" name="d" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourdomain.com" aria-describedby="q-hint q-error" required>
+            <button type="submit" id="check-btn" class="btn btn-primary">Check</button>
+          </div>
+          <p id="q-hint" class="form-hint">Runs in your browser. Only public DNS records are looked up; nothing is stored.</p>
+          <p id="q-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="results" class="results wrap" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" class="visually-hidden" tabindex="-1">Results</h2>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="results-body"></div>
+    </section>
+
+    <noscript>
+      <div class="wrap"><p class="callout">This checker needs JavaScript to query DNS from your browser. The guides and FAQ below work without it.</p></div>
+    </noscript>
+
+    <section id="what-changes" class="content wrap" aria-labelledby="what-changes-title">
+      <h2 id="what-changes-title">What exactly changes in January 2027</h2>
+      <p>According to Google's help article <a href="https://support.google.com/mail/answer/17101213" rel="noopener" target="_blank">&ldquo;Learn about changes to third-party email account support in Gmail&rdquo;</a>, starting in <strong>January 2027</strong> Gmail stops supporting three features for third-party email accounts:</p>
+      <ol class="feature-list">
+        <li><strong>&ldquo;Send as&rdquo; for third-party addresses.</strong> The setting under <em>Accounts and Import &gt; Send mail as</em> that lets you send email from a third-party address inside Gmail.</li>
+        <li><strong>Gmailify.</strong> Linking an account such as Yahoo or Outlook.com to get Gmail features like spam protection.</li>
+        <li><strong>POP fetching on the web.</strong> <em>Check mail from other accounts</em>, where Gmail pulls mail from another mailbox.</li>
+      </ol>
+      <p>Announcements started in Q3 2026. During the transition, existing setups keep working, but <strong>new &ldquo;Send as&rdquo; setups for third-party addresses are already being restricted</strong>.</p>
+      <div class="two-col">
+        <div class="panel panel-bad">
+          <h3>Very likely affected</h3>
+          <ul>
+            <li>A custom-domain address that receives through a forwarder (Cloudflare Email Routing, ImprovMX, Forward Email, Namecheap or Porkbun forwarding) and sends from Gmail with &ldquo;Send mail as&rdquo;.</li>
+            <li>A hosting or ISP mailbox that Gmail fetches with POP.</li>
+            <li>Yahoo, Outlook.com or similar accounts linked with Gmailify or added under &ldquo;Send mail as&rdquo;.</li>
+          </ul>
+        </div>
+        <div class="panel panel-good">
+          <h3>Not affected</h3>
+          <ul>
+            <li>Sending from other Gmail addresses (Gmail-to-Gmail aliases).</li>
+            <li>Google Workspace accounts and Workspace &ldquo;Send as&rdquo; aliases.</li>
+            <li>IMAP/SMTP access to Gmail from other apps.</li>
+            <li>Plain forwarding into Gmail, and messages already imported.</li>
+          </ul>
+        </div>
+      </div>
+      <p>Google recommends using the other provider's own website or app, a desktop mail client with IMAP/SMTP, or the Gmail mobile app. A custom domain that is not on Google Workspace is not a Gmail or Workspace address, so the general reading is that it counts as &ldquo;third-party&rdquo;; check Google's page for the authoritative wording.</p>
+    </section>
+
+    <section id="guides" class="content wrap" aria-labelledby="guides-title">
+      <h2 id="guides-title">Step-by-step migration guides</h2>
+      <p>The three most common setups. Run the checker above first: it fills in your exact records, merges your SPF record and warns about the 10-lookup limit.</p>
+
+      <article class="guide" id="guide-cloudflare" aria-labelledby="guide-cf-title">
+        <h3 id="guide-cf-title">1. Cloudflare Email Routing + Gmail &ldquo;Send mail as&rdquo;</h3>
+        <p>Typical setup: MX records <code>route1/2/3.mx.cloudflare.net</code> forward to your personal Gmail, and Gmail sends as <code>you@yourdomain</code> through <code>smtp.gmail.com</code> or another SMTP server. Receiving can stay exactly as it is. Replace the sending side:</p>
+        <ol>
+          <li><strong>Pick an SMTP relay.</strong> Because your DNS is on Cloudflare you can use <a href="https://developers.cloudflare.com/email-service/get-started/send-emails/" rel="noopener" target="_blank">Cloudflare Email Service</a>: onboard your domain under Email Sending (Cloudflare adds the SPF, DKIM and bounce records on <code>cf-bounce</code> for you). Sending to arbitrary recipients needs the Workers Paid plan (<a href="https://developers.cloudflare.com/email-service/platform/pricing/" rel="noopener" target="_blank">check current pricing</a>). Alternatives with a free tier: SMTP2GO or Brevo.</li>
+          <li><strong>Create SMTP credentials.</strong> For Cloudflare: server <code>smtp.mx.cloudflare.net</code>, port <code>465</code> (SSL/TLS), username <code>api_token</code>, password an API token with the &ldquo;Email Sending: Edit&rdquo; permission.</li>
+          <li><strong>Set up a mail client.</strong> In Thunderbird (free), add your Gmail account with IMAP, then <em>Account Settings &gt; Manage Identities</em> and add <code>you@yourdomain</code> with the relay as its outgoing server. Apple Mail, Outlook and eM Client can do the same.</li>
+          <li><strong>Check authentication.</strong> Send a test to another mailbox, open it in Gmail, choose <em>Show original</em>, and confirm SPF, DKIM and DMARC all show PASS.</li>
+          <li><strong>Clean up.</strong> Remove the old address from Gmail's <em>Send mail as</em> list and, if you used a third-party relay, keep your SPF record to a single <code>v=spf1</code> line.</li>
+        </ol>
+      </article>
+
+      <article class="guide" id="guide-forwarder" aria-labelledby="guide-fwd-title">
+        <h3 id="guide-fwd-title">2. ImprovMX, Forward Email or registrar forwarding (Namecheap, Porkbun) + Gmail</h3>
+        <p>Same idea: the forwarder keeps delivering into Gmail; you need a new outgoing server.</p>
+        <ol>
+          <li><strong>Check whether your forwarder sells SMTP.</strong> ImprovMX and Forward Email offer outgoing SMTP on some paid plans. Registrar forwarding (Namecheap, Porkbun) is receive-only.</li>
+          <li><strong>Otherwise pick a relay</strong> (SMTP2GO, Brevo, Amazon SES, Mailgun) or a low-cost host with SMTP (MXRoute, Purelymail). Add your domain; it shows the DKIM records to publish.</li>
+          <li><strong>Update SPF.</strong> Keep one SPF record, add the relay's include before <code>~all</code>/<code>-all</code>, and stay under 10 DNS lookups. The checker generates the merged record.</li>
+          <li><strong>Add DMARC</strong> if you have none: <code>_dmarc.yourdomain</code> TXT <code>v=DMARC1; p=none; rua=mailto:you@yourdomain</code>.</li>
+          <li><strong>Send from a mail client</strong> with your Gmail account (IMAP) plus an identity for your custom address that uses the relay, then remove the old Gmail &ldquo;Send mail as&rdquo; entry.</li>
+        </ol>
+      </article>
+
+      <article class="guide" id="guide-pop" aria-labelledby="guide-pop-title">
+        <h3 id="guide-pop-title">3. A hosting mailbox fetched into Gmail with POP</h3>
+        <p>For example a cPanel, Plesk, IONOS, GoDaddy or ISP mailbox that Gmail pulls in via <em>Check mail from other accounts</em>.</p>
+        <ol>
+          <li><strong>Find the IMAP and SMTP settings</strong> in your host's control panel or help pages.</li>
+          <li><strong>Read the mailbox directly:</strong> add it to the Gmail mobile app as a separate account (<em>Add another account &gt; Other</em>), or to Thunderbird, Apple Mail, Outlook or eM Client. No DNS change is needed.</li>
+          <li><strong>Still want one inbox?</strong> Set up forwarding to Gmail at your host (forwarding keeps working) and reply from a client that uses the host's SMTP server.</li>
+          <li><strong>Remove</strong> the POP entry and the &ldquo;Send mail as&rdquo; entry from Gmail settings. Mail already imported stays in Gmail.</li>
+          <li><strong>Consider moving</strong> to Google Workspace or a mailbox provider (Fastmail, Proton, Zoho Mail, Migadu, Purelymail, mailbox.org, iCloud+) if you want better apps or spam filtering.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="faq" class="content wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq" id="faq-list">
+        <details><summary>What exactly is Gmail ending in January 2027?</summary><p>Google's help page says that starting January 2027 Gmail ends three features for third-party (non-Google) email accounts: &ldquo;Send as&rdquo; (sending from a third-party address inside Gmail), Gmailify, and POP fetching (&ldquo;Check mail from other accounts&rdquo;) on the web. Announcements began in Q3 2026 and new third-party &ldquo;Send as&rdquo; setups are already being restricted while existing ones keep working during the transition.</p></details>
+        <details><summary>Is &ldquo;Send mail as&rdquo; going away completely?</summary><p>No. Google says sending from other Gmail addresses (Gmail-to-Gmail aliases) and Google Workspace &ldquo;Send as&rdquo; are not affected. Only third-party addresses, meaning addresses hosted outside Google, lose &ldquo;Send as&rdquo;.</p></details>
+        <details><summary>Does my custom domain count as a third-party address?</summary><p>If your domain is not on Google Workspace, its addresses are not Gmail or Workspace addresses, so the general reading is that they count as third-party addresses and are very likely affected. Google's help page is the authoritative source; this checker tells you whether your domain is on Workspace.</p></details>
+        <details><summary>I use Cloudflare Email Routing (or ImprovMX, Forward Email, Namecheap or Porkbun forwarding) with Gmail. Am I affected?</summary><p>Very likely, if you reply as your custom address from Gmail. Forwarding services only deliver mail; to send as the address you added it under Gmail's &ldquo;Send mail as&rdquo; with an SMTP server, and that is the feature ending. Receiving through the forwarder can stay as it is; you need a new way to send, such as a mail client with an SMTP relay.</p></details>
+        <details><summary>Will email forwarding into Gmail keep working?</summary><p>Yes. Forwarding is done by your provider and arrives in Gmail like any other mail. Google's announcement does not end it. What ends is sending as the third-party address from Gmail and Gmail fetching the mailbox with POP.</p></details>
+        <details><summary>What happens to Gmailify?</summary><p>Gmailify, which linked accounts such as Yahoo or Outlook.com to Gmail to get Gmail features like spam protection, ends in January 2027 according to Google's help page. You can keep using those accounts in their own apps, in a desktop mail client, or in the Gmail mobile app.</p></details>
+        <details><summary>What happens to &ldquo;Check mail from other accounts&rdquo; (POP)?</summary><p>Gmail on the web will stop fetching mail from other accounts with POP. Messages that were already imported stay in your Gmail. To keep reading that mailbox, use the provider's webmail or app, a desktop client with IMAP, the Gmail mobile app, or set up forwarding at the provider.</p></details>
+        <details><summary>Will I lose emails that are already in Gmail?</summary><p>No. Google says messages already imported from a third-party account remain in your mailbox.</p></details>
+        <details><summary>Can I still use the Gmail mobile app with my other address?</summary><p>Google recommends the Gmail mobile app as one of the alternatives: you can add a third-party account to it with IMAP/SMTP as a separate account. This needs a real mailbox; a pure forwarder has no IMAP mailbox to add.</p></details>
+        <details><summary>Can I keep sending through smtp.gmail.com from Thunderbird or Outlook?</summary><p>Not reliably for a custom address. Gmail's SMTP server uses the addresses registered under &ldquo;Send mail as&rdquo; in your Gmail account and otherwise sends with your Gmail address. Use an SMTP relay or your mail provider's own SMTP server for your custom address instead. IMAP/SMTP access to your Gmail account itself stays supported.</p></details>
+        <details><summary>What is the cheapest way to keep sending from my own domain?</summary><p>Usually: keep your free forwarder for receiving, keep Gmail as your inbox, and send from a desktop or mobile mail client through an SMTP relay that has a free tier (for example SMTP2GO or Brevo; check their current limits). If your domain is on Cloudflare, Cloudflare Email Service can also relay mail; sending to arbitrary recipients needs the Workers Paid plan.</p></details>
+        <details><summary>Do Google Workspace users need to do anything?</summary><p>No for Workspace addresses and aliases: Google says Workspace &ldquo;Send as&rdquo; is not affected. If a Workspace user has added an external, non-Google address under &ldquo;Send mail as&rdquo;, review that setup.</p></details>
+        <details><summary>Why does the checker say &ldquo;possibly affected&rdquo;?</summary><p>Your address has a real mailbox at another provider. DNS cannot show whether you use it inside Gmail. You are affected only if you send as it from Gmail, fetch it into Gmail with POP, or use Gmailify. Answer the three self-check questions to refine the verdict.</p></details>
+        <details><summary>What is the SPF 10-lookup limit and why does it matter?</summary><p>SPF (RFC 7208) allows at most 10 DNS-querying terms (include, a, mx, ptr, exists, redirect) including nested includes. Above that, receivers return a permanent error and SPF fails. When you add a new relay's include, check the total; this tool counts it for you.</p></details>
+        <details><summary>Is this checker private?</summary><p>Yes. It runs entirely in your browser and only queries public DNS records through public DNS-over-HTTPS resolvers (Cloudflare and Google Public DNS). There is no backend, no analytics, no cookies and nothing is stored.</p></details>
+      </div>
+    </section>
+
+    <section id="privacy" class="content wrap" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy</h2>
+      <p>Everything runs in your browser. The page looks up <strong>public DNS records only</strong> (MX, TXT/SPF, DMARC, DKIM, NS) through public DNS-over-HTTPS resolvers: <code>cloudflare-dns.com</code>, with <code>dns.google</code> as a fallback. Those resolvers see the domain names being looked up, as with any DNS lookup. The part of your address before the &ldquo;@&rdquo; is never sent anywhere. There is no backend, no analytics, no cookies, no third-party scripts or fonts, and nothing is stored.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Not affiliated with Google.</strong> Gmail and Google Workspace are trademarks of Google LLC. This tool reads public DNS records and cannot see your Gmail settings; always confirm with <a href="https://support.google.com/mail/answer/17101213" rel="noopener" target="_blank">Google's announcement</a>.</p>
+      <p><a id="bulk-link" href="#bulk">For agencies/MSPs: bulk-check many domains</a> · <a href="#privacy">Privacy</a> · <a href="#faq">FAQ</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
