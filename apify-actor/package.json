@@ -1,0 +1,10 @@
+{
+  "name": "gmail-send-as-2027-checker",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bulk-check email domains for the January 2027 Gmail 'Send as' shutdown: verdict, receiving/sending providers, SPF/DKIM/DMARC health and a migration plan per domain.",
+  "engines": { "node": ">=18" },
+  "dependencies": { "apify": "^3.2.6" },
+  "scripts": { "start": "node src/main.js" },
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Gmail Send-As 2027 Checker",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or email addresses",
+      "type": "array",
+      "description": "One per line: example.com or you@example.com. Only public DNS records are read (MX, SPF, DMARC, DKIM, NS).",
+      "editor": "stringList",
+      "prefill": ["sindresorhus.com", "jvns.ca", "google.com"]
+    },
+    "onlyAffected": {
+      "title": "Only output affected domains",
+      "type": "boolean",
+      "description": "Skip rows whose verdict is NOT AFFECTED. They are still checked and counted in the run summary.",
+      "default": false
+    }
+  },
+  "required": ["domains"]
+}

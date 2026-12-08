@@ -1,0 +1,221 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "verdict": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "verdictLevel": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reasons": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "receivingProvider": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "receivingType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mxHosts": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "onCloudflareDns": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "spfRecord": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "spfSenders": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "spfLookups": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "spfIssues": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "dmarcPolicy": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "dmarcIssues": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "dkimSelectorsFound": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "recommendedOption": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "migrationOptions": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "suggestedRelay": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "suggestedSpfRecord": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checkerUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reportMarkdown": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "errorMessage": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "input": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "nameservers": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "dmarcRecord": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checkedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "verdict",
+          "receivingProvider",
+          "spfSenders",
+          "dmarcPolicy",
+          "recommendedOption",
+          "checkerUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain"
+          },
+          "verdict": {
+            "label": "Verdict"
+          },
+          "receivingProvider": {
+            "label": "Receiving via"
+          },
+          "spfSenders": {
+            "label": "SPF senders",
+            "format": "array"
+          },
+          "dmarcPolicy": {
+            "label": "DMARC"
+          },
+          "recommendedOption": {
+            "label": "Recommended next step"
+          },
+          "checkerUrl": {
+            "label": "Full plan",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

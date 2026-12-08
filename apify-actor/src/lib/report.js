@@ -1,0 +1,141 @@
+// Markdown report generator. Pure module, no DOM access.
+
+import { GOOGLE_CHANGE_URL, SITE_URL } from './config.js';
+import { SELF_CHECK_QUESTIONS } from './verdict.js';
+
+function esc(s) {
+  return String(s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+}
+
+function code(s) {
+  return '`' + String(s ?? '').replace(/`/g, "'") + '`';
+}
+
+/**
+ * @param {object} audit   result of runAudit
+ * @param {object} verdict result of computeVerdict
+ * @param {object} plan    result of buildPlan
+ * @param {object} [answers]
+ * @param {{shareUrl?: string}} [opts]
+ */
+export function toMarkdown(audit, verdict, plan, answers = {}, opts = {}) {
+  const d = audit.input.domain;
+  const L = [];
+  L.push(`# Gmail Send-As 2027 check: ${d}`);
+  L.push('');
+  if (audit.input.email) L.push(`Address: ${code(audit.input.email)}  `);
+  L.push(`Checked: ${audit.checkedAt}  `);
+  L.push(`Verdict: **${verdict.label}**`);
+  L.push('');
+  for (const r of verdict.reasons) L.push(`- ${r}`);
+  L.push('');
+
+  const answered = SELF_CHECK_QUESTIONS.filter((q) => answers[q.id]);
+  if (answered.length) {
+    L.push('## Self-check answers');
+    for (const q of answered) L.push(`- ${q.text} **${answers[q.id]}**`);
+    L.push('');
+  }
+
+  L.push('## Receiving (MX)');
+  if (audit.mx.status === 'ok') {
+    L.push(`Provider: **${audit.mx.primary.name}** (${audit.mx.primary.category})`);
+    L.push('');
+    L.push('| Priority | Host | Detected |');
+    L.push('|---|---|---|');
+    for (const r of audit.mx.records) L.push(`| ${r.priority} | ${esc(r.host)} | ${esc(r.provider.name)} |`);
+  } else if (audit.mx.status === 'null-mx') {
+    L.push('Null MX: the domain accepts no email.');
+  } else if (audit.mx.status === 'error') {
+    L.push(`MX lookup failed: ${esc(audit.mx.error)}`);
+  } else {
+    L.push('No MX records.');
+  }
+  L.push('');
+
+  L.push('## Sending (SPF)');
+  const spf = audit.spf;
+  if (spf.record) {
+    L.push(code(spf.record));
+    L.push('');
+    L.push(`DNS lookups: ${spf.lookups}${spf.lookupsTruncated ? '+' : ''} / 10`);
+    if (spf.senders.length) L.push(`Authorised senders: ${spf.senders.map((s) => s.name).join(', ')}`);
+  } else {
+    L.push(spf.status === 'error' ? 'SPF lookup failed.' : 'No SPF record.');
+  }
+  for (const e of spf.errors) L.push(`- Error: ${e}`);
+  for (const w of spf.warnings) L.push(`- Warning: ${w}`);
+  L.push('');
+
+  L.push('## DMARC');
+  const dm = audit.dmarc;
+  if (dm.record) {
+    L.push(code(dm.record));
+    L.push('');
+    L.push(`Policy: p=${dm.policy ?? '?'}${dm.subdomainPolicy ? `, sp=${dm.subdomainPolicy}` : ''}; reports: ${dm.rua.length ? dm.rua.join(', ') : 'none'}`);
+  } else {
+    L.push(dm.status === 'error' ? 'DMARC lookup failed.' : 'No DMARC record.');
+  }
+  for (const e of dm.errors) L.push(`- Error: ${e}`);
+  for (const w of dm.warnings) L.push(`- Warning: ${w}`);
+  L.push('');
+
+  L.push('## DKIM (common selectors)');
+  if (audit.dkim.found.length) {
+    for (const f of audit.dkim.found) {
+      L.push(`- ${code(`${f.selector}._domainkey`)}: ${f.provider}${f.bits ? ` (RSA ~${f.bits}-bit)` : ''}${f.revoked ? ' (revoked)' : ''}`);
+    }
+  } else {
+    L.push(`None of ${audit.dkim.checked} common selectors found.`);
+  }
+  L.push(`_${audit.dkim.note}_`);
+  L.push('');
+
+  L.push(`## ${plan.title}`);
+  L.push(plan.intro);
+  L.push('');
+  for (const o of plan.options) {
+    L.push(`### ${o.rank}. ${o.title}${o.recommended ? ' (recommended)' : ''}`);
+    L.push(o.summary);
+    L.push('');
+    L.push(`Cost: ${o.costLabel}`);
+    for (const w of o.whatChanges) L.push(`- ${w}`);
+    if (o.steps?.length) {
+      L.push('');
+      o.steps.forEach((s, i) => L.push(`${i + 1}. ${s}`));
+    }
+    const rows = [...(o.dns || [])];
+    if (rows.length) {
+      L.push('');
+      L.push('| Action | Type | Name | Value |');
+      L.push('|---|---|---|---|');
+      for (const r of rows) L.push(`| ${r.action} | ${r.type} | ${esc(r.name)} | ${esc(r.value)} |`);
+    }
+    if (o.relays?.length) {
+      L.push('');
+      L.push('Relays:');
+      for (const r of o.relays) {
+        L.push(`- **${r.name}** (${r.costLabel}) - SMTP: ${r.smtp} Docs: ${r.docsUrl}`);
+        if (r.spf?.changed) L.push(`  - Merged SPF: ${code(r.spf.record)} (~${r.spf.lookupsAfter} lookups)`);
+        else if (!r.spfInclude) L.push(`  - SPF: ${r.spfNote}`);
+        for (const w of r.spf?.warnings || []) L.push(`  - ${w}`);
+      }
+    }
+    if (o.providers?.length) {
+      L.push('');
+      L.push('Providers:');
+      for (const p of o.providers) L.push(`- **${p.name}** (${p.costLabel}) - ${p.docsUrl}`);
+    }
+    L.push('');
+  }
+  if (plan.hygiene?.length) {
+    L.push('## Also recommended');
+    for (const h of plan.hygiene) L.push(`- ${h}`);
+    L.push('');
+  }
+  L.push('---');
+  L.push(`Source: Google, "Learn about changes to third-party email account support in Gmail": ${GOOGLE_CHANGE_URL}`);
+  L.push(`Generated by Gmail Send-As 2027 Checker: ${opts.shareUrl || `${SITE_URL}?d=${encodeURIComponent(d)}`}`);
+  L.push('Not affiliated with Google. Based on public DNS records only.');
+  return L.join('\n');
+}
