@@ -5,8 +5,13 @@
   "description": "Bulk-check domains for Gmail's January 2027 'Send as' shutdown: affected verdict, MX/SPF/DKIM/DMARC health, Cloudflare Email Routing detection and a migration plan.",
   "version": "0.1",
   "buildTag": "latest",
-  "meta": { "templateId": "custom" },
+  "meta": {
+    "templateId": "custom"
+  },
   "input": "./input_schema.json",
   "dockerfile": "../Dockerfile",
-  "storages": { "dataset": "./dataset_schema.json" }
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json"
 }
